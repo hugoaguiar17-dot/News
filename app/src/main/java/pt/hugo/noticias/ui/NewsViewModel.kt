@@ -22,7 +22,7 @@ import pt.hugo.noticias.data.Region
 import pt.hugo.noticias.data.Source
 import pt.hugo.noticias.notify.NewsCheckWorker
 
-enum class FeedTab(val label: String) { ALL("Tudo"), PT("Portugal"), SPORT("Desporto"), EN("Mundo") }
+enum class FeedTab(val label: String) { ALL("Tudo"), PT("Portugal"), SPORT("Desporto"), TECH("Informática"), EN("Mundo") }
 
 data class SourceItem(val source: Source, val enabled: Boolean, val notify: Boolean)
 

@@ -29,6 +29,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -78,6 +79,7 @@ fun FeedScreen(
         FeedTab.ALL -> true
         FeedTab.PT -> region == Region.PT
         FeedTab.SPORT -> region == Region.SPORT
+        FeedTab.TECH -> region == Region.TECH
         FeedTab.EN -> region == Region.EN
     }
 
@@ -113,7 +115,7 @@ fun FeedScreen(
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            TabRow(selectedTabIndex = state.tab.ordinal) {
+            ScrollableTabRow(selectedTabIndex = state.tab.ordinal, edgePadding = 8.dp) {
                 FeedTab.entries.forEach { t ->
                     Tab(selected = state.tab == t, onClick = { vm.setTab(t) }, text = { Text(t.label) })
                 }

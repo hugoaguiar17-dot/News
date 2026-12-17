@@ -1,5 +1,9 @@
 package pt.hugo.noticias.ui
 
+import androidx.compose.foundation.rememberScrollState
+
+import androidx.compose.foundation.horizontalScroll
+
 import android.Manifest
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -80,6 +84,7 @@ fun SourcesScreen(vm: NewsViewModel, onBack: () -> Unit) {
             listOf(
                 Region.PT to "Portugal",
                 Region.SPORT to "Desporto",
+                Region.TECH to "Informática",
                 Region.EN to "Mundo (inglês)",
             ).forEach { (r, label) ->
                 item(key = "header_$r") { SectionHeader(label) }
@@ -141,9 +146,13 @@ fun SourcesScreen(vm: NewsViewModel, onBack: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    ) {
                         FilterChip(selected = region == Region.PT, onClick = { region = Region.PT }, label = { Text("Portugal") })
                         FilterChip(selected = region == Region.SPORT, onClick = { region = Region.SPORT }, label = { Text("Desporto") })
+                        FilterChip(selected = region == Region.TECH, onClick = { region = Region.TECH }, label = { Text("Informática") })
                         FilterChip(selected = region == Region.EN, onClick = { region = Region.EN }, label = { Text("Mundo") })
                     }
                     error?.let {

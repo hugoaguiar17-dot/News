@@ -1,6 +1,6 @@
 package pt.hugo.noticias.data
 
-enum class Region { PT, EN, SPORT }
+enum class Region { PT, EN, SPORT, TECH }
 
 data class Source(
     val id: String,
@@ -53,5 +53,12 @@ object DefaultSources {
         Source("maisfutebol", "Maisfutebol", "https://maisfutebol.iol.pt/rss", Region.SPORT),
         Source("zerozero", "zerozero", "https://www.zerozero.pt/rss/noticias.php", Region.SPORT),
         Source("ojogo", "O Jogo", "https://www.ojogo.pt/rss", Region.SPORT),
+        // Informática / tecnologia
+        Source("pplware", "Pplware", "https://pplware.sapo.pt/feed/", Region.TECH),
+        Source("teksapo", "SAPO Tek", "https://tek.sapo.pt/rss", Region.TECH),
+        Source("exameinf", "Exame Informática", "https://visao.pt/exameinformatica/feed/", Region.TECH),
+        Source("4gnews", "4gnews", "https://4gnews.pt/feed/", Region.TECH),
+        Source("leak", "Leak", "https://www.leak.pt/feed/", Region.TECH),
+        Source("bbctech", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", Region.TECH),
     )
 }
